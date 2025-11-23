@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <title>DataScope • Relatório</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Relatório de Metadados — DataScope</h1>
+      <div class="export-buttons">
+        <a class="btn" href="/export/csv">Exportar CSV</a>
+        <a class="btn" href="/export/xlsx">Exportar XLSX</a>
+        <a class="btn" href="/export/pdf">Exportar PDF</a>
+      </div>
+    </div>
+
+    {% for r in results %}
+      <div class="card">
+        <h2>{{ r.file }}</h2>
+        <div class="grid">
+          <div><strong>SHA-256:</strong> <code>{{ r.sha256 }}</code></div>
+          <div><strong>MIME:</strong> {{ r.mime }}</div>
+          <div><strong>Tamanho (bytes):</strong> {{ r.size_bytes }}</div>
+          <div><strong>Usou ExifTool:</strong> {{ 'Sim' if r.used_exiftool else 'Não' }}</div>
+        </div>
+
+        {% set n = r.normalized %}
+        <h3>Campos principais</h3>
+        <div class="grid">
+          <div><strong>Original Date/Time:</strong> {{ n.created_original or '—' }}</div>
+          <div><strong>Modified Date/Time:</strong> {{ n.created_modified or '—' }}</div>
+          <div><strong>Software:</strong> {{ n.software or '—' }}</div>
+          <div><strong>PDF Producer:</strong> {{ n.pdf_producer or '—' }}</div>
+          <div><strong>PDF Creator:</strong> {{ n.pdf_creator or '—' }}</div>
+          <div><strong>GPS:</strong> {{ n.gps or '—' }}</div>
+          <div><strong>ICC Profile:</strong> {{ n.icc_profile or '—' }}</div>
+          <div><strong>EXIF presente:</strong> {{ 'Sim' if n.has_exif else 'Não' }}</div>
+        </div>
+
+        {% set h = r.heuristics %}
+        <h3>Heurísticas</h3>
+        <div class="grid">
+          <div><strong>Score:</strong> {{ h.score }}</div>
+          <div><strong>Risco:</strong>
+            <span class="badge {{ 'high' if h.label=='ALTO' else ('mid' if h.label=='MÉDIO' else 'low') }}">
+              {{ h.label }}
+            </span>
+          </div>
+          <div class="flags"><strong>Flags:</strong>
+            {% if h.flags and h.flags|length > 0 %}
+              <ul>
+                {% for f in h.flags %}
+                  <li>{{ f }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              —
+            {% endif %}
+          </div>
+        </div>
+
+        <details>
+          <summary>Ver metadados brutos (JSON)</summary>
+          <pre>{{ r.meta_raw_pretty }}</pre>
+        </details>
+      </div>
+    {% endfor %}
+
+    <p class="footnote">
+      Gerado em: {{ results[0].analyzed_at if results and results[0].analyzed_at else '' }} • DataScope MVP
+    </p>
+  </div>
+</body>
+</html>

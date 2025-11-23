@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <title>DataScope • Upload</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+</head>
+<body>
+  <div class="container">
+    <h1>{{ app_name }} — Varredura de Metadados</h1>
+    <p>Envie imagens e PDFs. O relatório abrirá com botões para exportar CSV, XLSX e PDF.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data" class="card">
+      <input type="file" name="files" id="files" multiple required>
+      <button type="submit">Analisar</button>
+    </form>
+    <div class="hint">
+      <strong>Dica:</strong> Para preservar metadados, peça o envio <em>como documento</em> — não como foto do WhatsApp.
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+threshold: 50
+
+weights:
+  suspicious_software: 30
+  pdf_producer_online: 25
+  missing_datetime_original: 20
+  xmp_history_multiple: 15
+  jpeg_multirecompress: 20
+  gps_on_doc: 10
+  date_inconsistency: 15
+  no_exif_when_expected: 10
+
+suspicious_software_list:
+  - Canva
+  - Photoshop
+  - Snapseed
+  - PicsArt
+  - Online2PDF
+  - iLovePDF
+  - PDFescape
+  - PDF24
+
+suspicious_pdf_producers:
+  - Canva
+  - Online2PDF
+  - PDF24
+  - iLovePDF
+  - Smallpdf
+
+doc_patterns:
+  - "extrato"
+  - "conta"
+  - "comprovante"
+  - "boleto"

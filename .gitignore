@@ -1,0 +1,45 @@
+# ============================================
+#   DataScope - .gitignore Oficial
+# ============================================
+
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Pastas temporárias
+tmp/
+tmp_uploads/
+__pycache__/
+
+# Arquivos de log
+*.log
+
+# Arquivos Python compilados
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+# Relatórios gerados
+*.pdf
+*.xlsx
+*.xls
+*.csv
+
+# IDEs / Configurações locais
+.idea/
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Builds
+build/
+dist/
+*.spec
+
+# Arquivos sensíveis (caso existam)
+config.yaml
+secrets.yaml
